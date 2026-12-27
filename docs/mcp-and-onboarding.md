@@ -10,6 +10,7 @@ Types: postgres, rds, rabbitmq, jenkins, aws-eks, mongodb. All read-only, metada
 VS Code/Copilot: copy `examples/vscode-mcp.json` to `.vscode/mcp.json`, start server, use Agent mode.
 Claude Code: `claude mcp add doctorops -- python -m app.mcp_server` (run in `copilot/`), or merge `examples/claude-mcp.json`.
 Claude Desktop: merge `examples/claude-mcp.json` into `claude_desktop_config.json`, restart.
-HTTP: `POST http://localhost:8000/mcp` JSON-RPC (`initialize`, `tools/list`, `tools/call`).
+HTTP (Docker stack): `POST http://localhost:8000/mcp` JSON-RPC (`initialize`, `tools/list`, `tools/call`).
+Stdio via Docker image: `docker compose run --rm -T copilot python -m app.mcp_server` (config: `examples/docker-mcp.json`). Start stack first: `docker compose up -d --build`.
 ## 3. Ask
 "Use doctorops: why is orders.retry backing up?" Tools: list/attach services, sql_explain, queue_describe, eks_pod_status, rds_metrics, jenkins_builds.

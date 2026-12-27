@@ -11,9 +11,18 @@ Built by [Shivam Rao](https://github.com/Shivam0305-springdev) — Java backend 
 ## Quick start (zero setup, demo mode)
 
 ```bash
-git clone https://github.com/Shivam0305-springdev/DoctorOps.git
-cd DoctorOps
+git clone https://github.com/Shivam0305-springdev/DoctorLens.git
+cd DoctorLens
 docker compose up --build
+```
+
+This builds three local Docker images — `doctorops-frontend:latest`, `doctorops-backend:latest`, `doctorops-copilot:latest` (plus `ollama/ollama`) — and runs them as containers. No local Java/Python/Node install needed, only Docker Desktop / Docker Engine with Compose v2.
+
+```bash
+docker compose ps          # check all containers are up/healthy
+docker compose logs -f     # follow logs
+docker compose down        # stop (keeps Ollama model volume)
+docker compose up -d --build   # rebuild after pulling new code
 ```
 
 Open http://localhost:3000 — demo data is seeded (PostgreSQL orders, RabbitMQ queues, Jenkins builds, AWS RDS + EKS), so the full workbench and copilot work with **no credentials and no LLM key**.
@@ -25,7 +34,7 @@ The copilot defaults to a **local open-source Llama model via Ollama** (free, pr
 
 The React frontend deploys standalone on Vercel's free tier with seeded demo data (no backend needed to explore the UI):
 
-1. Vercel → **Add New → Project → Import** `Shivam0305-springdev/OpsLens`
+1. Vercel → **Add New → Project → Import** `Shivam0305-springdev/DoctorLens`
 2. Root Directory: leave as repo root (root `vercel.json` builds `frontend/`) — or set Root Directory to `frontend` (its own `vercel.json` applies). Framework: Vite. No env vars needed.
 3. Deploy. Every push to `main` redeploys.
 
@@ -60,7 +69,13 @@ The React frontend deploys standalone on Vercel's free tier with seeded demo dat
 
 ## MCP (Copilot / Claude, no API key)
 
-Attach services via UI wizard, `scripts/attach_service.py`, `doctorops.services.json`, or the `doctorops_attach_service` MCP tool. Connect VS Code Copilot / Claude with `examples/vscode-mcp.json` / `examples/claude-mcp.json`, or HTTP `POST /mcp`. Full guide: [docs/mcp-and-onboarding.md](docs/mcp-and-onboarding.md).
+No API key: the model is your Copilot/Claude subscription, DoctorOps only exposes read-only tools. With the Docker stack running, connect either way:
+
+1. **HTTP (easiest, Docker):** point your MCP client at `POST http://localhost:8000/mcp`.
+2. **Stdio via Docker image:** `docker compose run --rm -T copilot python -m app.mcp_server` — see `examples/docker-mcp.json`.
+3. **Stdio local Python:** `examples/vscode-mcp.json` (VS Code Copilot) / `examples/claude-mcp.json` (Claude).
+
+Attach services via the UI **+ Add Connection** wizard, `scripts/attach_service.py`, `doctorops.services.json`, or ask your MCP client to call `doctorops_attach_service`. Full guide: [docs/mcp-and-onboarding.md](docs/mcp-and-onboarding.md).
 
 ## Connecting real infrastructure
 

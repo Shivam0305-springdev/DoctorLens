@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "doctorops": {
+      "command": "docker",
+      "args": ["compose", "run", "--rm", "-T", "copilot", "python", "-m", "app.mcp_server"],
+      "cwd": "/path/to/DoctorLens",
+      "env": { "DOCTOROPS_BACKEND_URL": "http://backend:8080" }
+    }
+  }
+}

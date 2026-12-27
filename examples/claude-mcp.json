@@ -1,0 +1,1 @@
+{"mcpServers":{"doctorops":{"command":"python","args":["-m","app.mcp_server"],"cwd":"/path/to/DoctorOps/copilot","env":{"DOCTOROPS_BACKEND_URL":"http://localhost:8080"}}}}

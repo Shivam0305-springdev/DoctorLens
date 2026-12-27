@@ -61,6 +61,7 @@ export default function App() {
   const [wizardOpen, setWizardOpen] = useState(false);
   const [aiConfig, setAiConfig] = useState<AiConfig>(defaultAiConfig);
   const [aiSettingsOpen, setAiSettingsOpen] = useState(false);
+  const [mcpOpen, setMcpOpen] = useState(false);
   const [writeKeyword, setWriteKeyword] = useState<string | null>(null);
   const [prodConfirmText, setProdConfirmText] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -189,9 +190,15 @@ export default function App() {
           )}
           {demoMode && <span className="badge badge-demo" title="Backend unreachable — showing seeded demo data">DEMO DATA</span>}
           <button className="btn" onClick={() => setAiSettingsOpen(true)} title="AI provider, model and guardrails">⚙ AI Settings</button>
+          <button className="btn" onClick={() => setMcpOpen(true)}>MCP</button>
           <button className="btn btn-primary" onClick={() => setWizardOpen(true)}>+ Add Connection</button>
         </div>
       </header>
+      {demoMode && (
+        <div className="demo-banner" role="note">
+          Demo deployment — seeded data, no backend connected. Full stack (live connections + AI copilot) needs the Spring Boot backend + Python copilot: run <code>docker compose up --build</code> or deploy those services on a server. See README.
+        </div>
+      )}
 
       <div className="workbench">
         {/* ---------- Left: explorer ---------- */}
@@ -391,6 +398,7 @@ export default function App() {
         <ConnectionWizard onClose={() => setWizardOpen(false)} onSaved={onConnectionSaved} />
       )}
 
+      {mcpOpen && (<div className="overlay" role="dialog" aria-label="MCP onboarding"><div className="modal"><div className="modal-head"><h2>Use DoctorOps from Copilot / Claude</h2><button className="btn btn-ghost" onClick={() => setMcpOpen(false)}>✕</button></div><p>1. Attach services with <strong>+ Add Connection</strong> (read-only). 2. Copy config: VS Code <code>examples/vscode-mcp.json</code> → <code>.vscode/mcp.json</code>; Claude <code>examples/claude-mcp.json</code>. 3. Ask: “Use doctorops: why is orders.retry backing up?” No API key — your client brings the model, DoctorOps brings metadata-only tools.</p><pre>{JSON.stringify({servers:{doctorops:{type:'stdio',command:'python',args:['-m','app.mcp_server']}}},null,2)}</pre></div></div>)}
       {aiSettingsOpen && (
         <AiSettingsModal
           initial={aiConfig}

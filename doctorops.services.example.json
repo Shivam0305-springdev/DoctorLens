@@ -1,0 +1,1 @@
+{"services":[{"name":"Doctor Desk Prod","type":"postgres","environment":"prod","host":"db.example.com","port":5432,"database":"doctordesk","credential_env":"DOCTORDESK_DB_PASSWORD","read_only":true},{"name":"payments-eks","type":"aws-eks","environment":"prod","region":"ap-south-1","read_only":true}]}

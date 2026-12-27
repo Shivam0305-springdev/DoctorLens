@@ -31,6 +31,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from app import config as ai_config
+from app.mcp_server import handle as mcp_handle, TOOLS as MCP_TOOLS
 from app import guardrails, llm, rca
 from app.redaction import redact_obj, redact_text
 
@@ -127,7 +128,7 @@ def root() -> dict[str, Any]:
     return {
         "service": "doctorops-copilot",
         "version": VERSION,
-        "endpoints": ["GET /health", "POST /v1/ask", "GET /v1/config", "POST /v1/config"],
+        "endpoints": ["GET /health", "POST /v1/ask", "GET /v1/config", "POST /v1/config", "POST /mcp", "GET /mcp/tools"],
     }
 
 
@@ -193,3 +194,11 @@ def ask(request: AskRequest) -> AskResponse:
         guardrail_flags=validated.flags,
         sanitised=validated.sanitised,
     )
+
+@app.get("/mcp/tools")
+def mcp_tools(): return {"tools": MCP_TOOLS}
+
+@app.post("/mcp")
+def mcp_rpc(request: dict):
+    r=mcp_handle(request)
+    return r or {"jsonrpc":"2.0","result":{}}

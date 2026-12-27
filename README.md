@@ -20,6 +20,17 @@ Open http://localhost:3000 — demo data is seeded (PostgreSQL orders, RabbitMQ 
 
 The copilot defaults to a **local open-source Llama model via Ollama** (free, private, no API key): `docker compose exec ollama ollama pull llama3.1`. Switch provider/model anytime in **AI Settings** in the UI or via env (`AI_PROVIDER`, `AI_MODEL`, `AI_BASE_URL`, `AI_API_KEY`): Ollama, OpenAI, any OpenAI-compatible endpoint (Groq, Together, vLLM…), Anthropic, or the built-in rule-based RCA engine (automatic fallback if no LLM is reachable).
 
+
+## Live demo (Vercel, free)
+
+The React frontend deploys standalone on Vercel's free tier with seeded demo data (no backend needed to explore the UI):
+
+1. Vercel → **Add New → Project → Import** `Shivam0305-springdev/OpsLens`
+2. Root Directory: leave as repo root (root `vercel.json` builds `frontend/`) — or set Root Directory to `frontend` (its own `vercel.json` applies). Framework: Vite. No env vars needed.
+3. Deploy. Every push to `main` redeploys.
+
+> **Demo deployment:** seeded data only. The full stack — live PostgreSQL/RabbitMQ/Jenkins/AWS connections and the LangChain AI copilot — needs the Spring Boot backend + Python copilot services: run `docker compose up --build` locally, or deploy backend/copilot on a server (Render/Railway/AWS) and point `/api` + `/copilot` rewrites at them.
+
 ## What v0.1 does
 
 - **Simple onboarding** — Add Connection wizard: pick type → enter host/credentials or AWS region → **Test Connection** → save. Demo connections included.
@@ -46,6 +57,10 @@ The copilot defaults to a **local open-source Llama model via Ollama** (free, pr
 | `frontend/` | React + TypeScript + Vite | 3000 |
 | `backend/` | Java 21, Spring Boot 3.3, AWS SDK v2 | 8080 |
 | `copilot/` | Python, FastAPI, LangChain | 8000 |
+
+## MCP (Copilot / Claude, no API key)
+
+Attach services via UI wizard, `scripts/attach_service.py`, `doctorops.services.json`, or the `doctorops_attach_service` MCP tool. Connect VS Code Copilot / Claude with `examples/vscode-mcp.json` / `examples/claude-mcp.json`, or HTTP `POST /mcp`. Full guide: [docs/mcp-and-onboarding.md](docs/mcp-and-onboarding.md).
 
 ## Connecting real infrastructure
 
@@ -88,7 +103,7 @@ Connections belong to a named **project + environment** (e.g. `Doctor Desk Prod`
 - [ ] Redis, Kafka, Elasticsearch connectors
 - [ ] Saved queries, query history, EXPLAIN visualiser
 - [ ] Alert rules (queue depth, pod restarts, RDS CPU) → Slack/WhatsApp
-- [ ] MCP server exposing DoctorOps tools to any AI client
+- [x] MCP server exposing DoctorOps tools to any AI client (Copilot/Claude, see docs/mcp-and-onboarding.md)
 - [ ] Copilot eval harness (golden RCA scenarios, false-fix rate)
 - [ ] Multi-user auth + encrypted credential vault
 - [ ] Helm chart for EKS deployment
